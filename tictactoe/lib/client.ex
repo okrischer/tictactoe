@@ -10,49 +10,50 @@ defmodule Client do
     IO.puts("\nWelcome to Tic Tac Toe!")
     IO.puts("Make your move by choosing one of these digits:\n")
     board = """
+    ---------
     1 | 2 | 3
     4 | 5 | 6
     7 | 8 | 9
+    ---------
     """
     IO.puts(board)
     IO.puts("Here's your game:")
   end
 
-  defp print_board(game) do
-    bm = game.board
-    board = """
-
-    #{Map.get(bm, 1, " ")} | #{Map.get(bm, 2, " ")} | #{Map.get(bm, 3, " ")}
-    #{Map.get(bm, 4, " ")} | #{Map.get(bm, 5, " ")} | #{Map.get(bm, 6, " ")}
-    #{Map.get(bm, 7, " ")} | #{Map.get(bm, 8, " ")} | #{Map.get(bm, 9, " ")}
-    """
-    IO.puts(board)
+  defp print_board(b) do
+    IO.puts("\n---------")
+    for r <- 0..2 do
+      IO.puts(
+        "#{Map.get(b, 3*r+1, " ")} | #{Map.get(b, 3*r+2, " ")} | #{Map.get(b, 3*r+3, " ")}"
+      )
+    end
+    IO.puts("---------\n")
   end
 
   defp interact(game = %{game_state: :won_x}) do
-    print_board(game)
+    print_board(game.board)
     IO.puts("Player 'x' wins!")
   end
 
   defp interact(game = %{game_state: :won_o}) do
-    print_board(game)
+    print_board(game.board)
     IO.puts("Player 'o' wins!")
   end
 
   defp interact(game = %{game_state: :draw}) do
-    print_board(game)
+    print_board(game.board)
     IO.puts("It's a draw!")
   end
 
   defp interact(game = %{game_state: :invalid}) do
-    print_board(game)
+    print_board(game.board)
     IO.puts("That's not a valid move. Try again!")
     game = Game.make_move(game, get_move())
     interact(game)
   end
 
   defp interact(game = %{game_state: :running}) do
-    print_board(game)
+    print_board(game.board)
     game = Game.make_move(game, get_move())
     interact(game)
   end

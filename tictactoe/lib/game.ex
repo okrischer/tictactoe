@@ -30,18 +30,22 @@ defmodule Game do
   when state in [:won_x, :won_o, :draw], do: game
 
   def make_move(game, move) do
-    magic = Enum.at(@magic_square, move-1, :error)
-    valid = (move in 1..9) && (magic not in (game.player_x ++ game.player_o))
-    if valid do
-      next_player = if game.player == "x", do: "o", else: "x"
-      new_board = Map.put(game.board, move, next_player)
-    evaluate_move(%{game | player: next_player, board: new_board}, magic)
-    else
-      %{game | game_state: :invalid}
-    end
+    valid = (move in 1..9) && (not Map.has_key?(game.board, move))
+    accept_move(game, move, valid)
   end
 
   ################### private ####################
+
+  defp accept_move(game, move, _valid = true) do
+    magic = Enum.at(@magic_square, move-1)
+    next_player = if game.player == "x", do: "o", else: "x"
+    new_board = Map.put(game.board, move, next_player)
+    evaluate_move(%{game | player: next_player, board: new_board}, magic)
+  end
+
+  defp accept_move(game, _move, _invalid) do
+    %{game | game_state: :invalid}
+  end
 
   defp evaluate_move(game = %{player: "x"}, move) do
     moves = [move | game.player_x]
