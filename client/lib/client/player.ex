@@ -1,9 +1,9 @@
-defmodule Client do
+defmodule Client.Player do
 
-  def start() do
-    game = Game.new_game()
+  def start(server) do
+    game = Tictactoe.get_state(server)
     print_initial()
-    interact(game)
+    interact(server, game)
   end
 
   defp print_initial() do
@@ -30,32 +30,32 @@ defmodule Client do
     IO.puts("---------\n")
   end
 
-  defp interact(game = %{game_state: :won_x}) do
+  defp interact(_, game = %{game_state: :won_x}) do
     print_board(game.board)
     IO.puts("Player 'x' wins!")
   end
 
-  defp interact(game = %{game_state: :won_o}) do
+  defp interact(_, game = %{game_state: :won_o}) do
     print_board(game.board)
     IO.puts("Player 'o' wins!")
   end
 
-  defp interact(game = %{game_state: :draw}) do
+  defp interact(_, game = %{game_state: :draw}) do
     print_board(game.board)
     IO.puts("It's a draw!")
   end
 
-  defp interact(game = %{game_state: :invalid}) do
+  defp interact(server, game = %{game_state: :invalid}) do
     print_board(game.board)
     IO.puts("That's not a valid move. Try again!")
-    game = Game.make_move(game, get_move())
-    interact(game)
+    game = Tictactoe.make_move(server, get_move())
+    interact(server, game)
   end
 
-  defp interact(game = %{game_state: :running}) do
+  defp interact(server, game = %{game_state: :running}) do
     print_board(game.board)
-    game = Game.make_move(game, get_move())
-    interact(game)
+    game = Tictactoe.make_move(server, get_move())
+    interact(server, game)
   end
 
   defp get_move() do

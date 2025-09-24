@@ -1,20 +1,20 @@
-defmodule Game do
+defmodule Tictactoe.Game do
 
   @magic_square  [4, 9, 2,
                   3, 5, 7,
                   8, 1, 6]
 
-  @type state :: :running | :invalid | :won_x | :won_o | :draw
+  @type game_state :: :running | :invalid | :won_x | :won_o | :draw
 
-  @type game :: %{
+  @type t :: %{
       player: String.t,
       player_x: [integer],
       player_o: [integer],
       board: %{integer => String.t},
-      game_state: state
+      game_state: game_state
     }
 
-  @spec new_game() :: game
+  @spec new_game() :: t
   def new_game() do
     %{
       player: " ",
@@ -25,7 +25,7 @@ defmodule Game do
     }
   end
 
-  @spec make_move(game, integer) :: game
+  @spec make_move(t, integer) :: t
   def make_move(game = %{game_state: state}, _move)
   when state in [:won_x, :won_o, :draw], do: game
 
