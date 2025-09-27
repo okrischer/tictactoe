@@ -17,7 +17,7 @@ defmodule LvcWeb.Router do
   scope "/", LvcWeb do
     pipe_through :browser
 
-    get "/", PageController, :home
+    live("/", Game)
   end
 
   # Other scopes may use custom stacks.
