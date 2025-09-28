@@ -1,7 +1,7 @@
 defmodule LvcWeb.Game do
 
   use LvcWeb, :live_view
-  import LvcWeb.Game.Functions
+  import LvcWeb.Game.Gui
 
   def mount(_params, _session, socket) do
     game = Tictactoe.new_game()
@@ -16,27 +16,28 @@ defmodule LvcWeb.Game do
     {:noreply, assign(socket, :state, state)}
   end
 
+  def handle_event("new_game", _, socket) do
+    game = Tictactoe.new_game()
+    state = Tictactoe.get_state(game)
+    socket = socket |> assign(%{game: game, state: state})
+    {:reply, state, socket}
+  end
+
   def render(assigns) do
     ~H"""
-    <span class="text-xl font-bold">Tic-Tac-Toe</span>
-
-    <div class="hero bg-base-200 max-h-fit max-w-fit">
-      <div class="hero-content">
-        <div class="grid grid-cols-3 gap-0">
-          <%= for n <- 1..9 do %>
-            <div>
-              <button class="btn btn-square"
-              phx-click="make_move"
-              phx-value-move={n}>
-                <.show_board board={@state.board} key={n}/>
-              </button>
-            </div>
-          <% end %>
+    <div class="flex justify-center">
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <.show_selector />
+        </div>
+        <div class="justify-self-center">
+          <.show_game board={@state.board}/>
+        </div>
+        <div class="col-span-2">
+          <.show_message game_state={@state.game_state}/>
         </div>
       </div>
     </div>
-
-    <.show_message game_state={@state.game_state}/>
     """
   end
 end
