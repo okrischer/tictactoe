@@ -7,6 +7,7 @@ defmodule Tictactoe.Game do
   @type game_state :: :running | :invalid | :won_x | :won_o | :draw
 
   @type t :: %{
+      mode: String.t,
       player: String.t,
       player_x: [integer],
       player_o: [integer],
@@ -14,10 +15,11 @@ defmodule Tictactoe.Game do
       game_state: game_state
     }
 
-  @spec new_game() :: t
-  def new_game() do
+  @spec new_game(String.t) :: t
+  def new_game(mode) do
     %{
-      player: " ",
+      mode: mode,
+      player: "o",
       player_x: [],
       player_o: [],
       board: %{},
@@ -31,20 +33,32 @@ defmodule Tictactoe.Game do
 
   def make_move(game, move) do
     valid = (move in 1..9) && (not Map.has_key?(game.board, move))
-    accept_move(game, move, valid)
+    game = accept_move(game, move, valid)
+    case game.mode do
+      "training" -> game
+      "computer" -> computer_move(game)
+    end
   end
 
-  ################### private ####################
-
-  defp accept_move(game, move, _valid = true) do
+  @spec accept_move(t, integer, boolean) :: t
+  def accept_move(game, move, _valid = true) do
     magic = Enum.at(@magic_square, move-1)
     next_player = if game.player == "x", do: "o", else: "x"
     new_board = Map.put(game.board, move, next_player)
     evaluate_move(%{game | player: next_player, board: new_board}, magic)
   end
 
-  defp accept_move(game, _move, _invalid) do
+  def accept_move(game, _move, _invalid) do
     %{game | game_state: :invalid}
+  end
+
+  ################### helper functions ####################
+
+  defp computer_move(game = %{game_state: state})
+  when state != :running, do: game
+
+  defp computer_move(game) do
+    Tictactoe.Computer.make_move(game)
   end
 
   defp evaluate_move(game = %{player: "x"}, move) do
@@ -62,16 +76,18 @@ defmodule Tictactoe.Game do
   defp new_state(game, moves, winner) do
     cond do
       player_wins?(moves) -> winner
-      is_draw?(game) -> :draw
+      is_draw?(game.player_x, game.player_o) -> :draw
       true -> :running
     end
   end
 
-  defp is_draw?(game) do
-    length(game.player_x) + length(game.player_o) >= 9
+  @spec is_draw?([integer], [integer]) :: boolean()
+  def is_draw?(x, o) do
+    length(x ++ o) >= 9
   end
 
-  defp player_wins?(moves) do
+  @spec player_wins?([integer]) :: boolean
+  def player_wins?(moves) do
     n = length(moves)
     cond do
       n < 3 -> false

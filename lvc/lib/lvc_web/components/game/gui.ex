@@ -17,9 +17,9 @@ defmodule LvcWeb.Game.Gui do
           <div class="card-body">
             <span class="text-center text-lg font-bold">Tic-Tac-Toe</span>
             <span class="text-center italic">Try your skills if you dare:</span>
-            <button class="btn btn-sm btn-primary"
-            phx-click="new_game"
-            phx-value-game="computer">
+            <button class="btn btn-primary"
+              phx-click="new_game"
+              phx-value-mode="computer">
               Player vs. Computer
             </button>
           </div>
@@ -69,8 +69,8 @@ defmodule LvcWeb.Game.Gui do
       <div>
         <button class="btn btn-sm btn-primary"
         phx-click="new_game"
-        phx-value-game="training">
-          new game
+        phx-value-mode="training">
+          practice
         </button>
       </div>
     </div>
@@ -85,8 +85,8 @@ defmodule LvcWeb.Game.Gui do
       <div>
         <button class="btn btn-sm btn-primary"
         phx-click="new_game"
-        phx-value-game="training">
-          new game
+        phx-value-mode="training">
+          practice
         </button>
       </div>
     </div>
@@ -101,8 +101,8 @@ defmodule LvcWeb.Game.Gui do
       <div>
         <button class="btn btn-sm btn-primary"
         phx-click="new_game"
-        phx-value-game="training">
-          new game
+        phx-value-mode="training">
+          practice
         </button>
       </div>
     </div>

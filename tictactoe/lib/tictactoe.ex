@@ -3,9 +3,9 @@ defmodule Tictactoe do
   @opaque server :: Tictactoe.Server.t
   @type state :: Tictactoe.Game.t
 
-  @spec new_game() :: server
-  def new_game() do
-    {:ok, pid} = Tictactoe.Application.start_game()
+  @spec new_game(String.t) :: server
+  def new_game(mode) do
+    {:ok, pid} = Tictactoe.Application.start_game(mode)
     pid
   end
 

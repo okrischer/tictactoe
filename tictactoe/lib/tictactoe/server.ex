@@ -3,13 +3,14 @@ defmodule Tictactoe.Server do
   use GenServer
   @type t :: pid
 
-  def start_link(_) do
-    GenServer.start_link(__MODULE__, nil)
+  @spec start_link(String.t) :: {:ok, pid()}
+  def start_link(mode) do
+    GenServer.start_link(__MODULE__, mode)
   end
 
-  @spec init(any) :: {:ok, Tictactoe.Game.t}
-  def init(_) do
-    {:ok, Tictactoe.Game.new_game()}
+  @spec init(String.t) :: {:ok, Tictactoe.Game.t}
+  def init(mode) do
+    {:ok, Tictactoe.Game.new_game(mode)}
   end
 
   def handle_call({:make_move, move}, _from, state) do

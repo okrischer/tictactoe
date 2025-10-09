@@ -4,7 +4,7 @@ defmodule LvcWeb.Game do
   import LvcWeb.Game.Gui
 
   def mount(_params, _session, socket) do
-    game = Tictactoe.new_game()
+    game = Tictactoe.new_game("training")
     state = Tictactoe.get_state(game)
     socket = socket |> assign(%{game: game, state: state})
     {:ok, socket}
@@ -16,8 +16,8 @@ defmodule LvcWeb.Game do
     {:noreply, assign(socket, :state, state)}
   end
 
-  def handle_event("new_game", _, socket) do
-    game = Tictactoe.new_game()
+  def handle_event("new_game", %{"mode" => mode}, socket) do
+    game = Tictactoe.new_game(mode)
     state = Tictactoe.get_state(game)
     socket = socket |> assign(%{game: game, state: state})
     {:reply, state, socket}

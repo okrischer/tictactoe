@@ -10,8 +10,8 @@ defmodule Tictactoe.Application do
     Supervisor.start_link(supervisor, strategy: :one_for_one)
   end
 
-  def start_game() do
-    DynamicSupervisor.start_child(@name, {Tictactoe.Server, nil})
+  def start_game(mode) do
+    DynamicSupervisor.start_child(@name, {Tictactoe.Server, mode})
   end
 
 end
