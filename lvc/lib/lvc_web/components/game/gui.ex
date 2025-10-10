@@ -16,12 +16,33 @@ defmodule LvcWeb.Game.Gui do
         <div class="card bg-base-100 max-h-fit shadow-xl">
           <div class="card-body">
             <span class="text-center text-lg font-bold">Tic-Tac-Toe</span>
-            <span class="text-center italic">Try your skills if you dare:</span>
             <button class="btn btn-primary"
               phx-click="new_game"
               phx-value-mode="computer">
               Player vs. Computer
             </button>
+            <%= if @mode == "computer" do %>
+              <%= if @computer == "x" && @game_state not in [:draw, :won_x, :won_o] do %>
+                  <span class="text-center text-red-500 font-bold">
+                    Computer plays x.
+                  </span>
+              <% end %>
+              <%= if @computer == "o" && @game_state not in [:draw, :won_x, :won_o] do %>
+                  <span class="text-center text-blue-500 font-bold">
+                    Computer plays o.
+                  </span>
+              <% end %>
+              <%= if @game_state in [:draw, :won_x, :won_o] do %>
+                  <span class="text-center font-bold">
+                    Game over!
+                  </span>
+              <% end %>
+            <% end %>
+            <%= if @mode == "training" do %>
+                  <span class="text-center">
+                    You are in practice mode.
+                  </span>
+            <% end %>
           </div>
         </div>
     """
@@ -81,7 +102,7 @@ defmodule LvcWeb.Game.Gui do
       <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 shrink-0 stroke-red-500" fill="none" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
       </svg>
-      <span class="text-red-500">Player x wins!</span>
+      <span class="text-red-500 font-bold">Player x wins!</span>
       <div>
         <button class="btn btn-sm btn-primary"
         phx-click="new_game"
@@ -97,7 +118,7 @@ defmodule LvcWeb.Game.Gui do
       <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 shrink-0 stroke-blue-500" fill="none" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
       </svg>
-      <span class="text-blue-500">Player o wins!</span>
+      <span class="text-blue-500 font-bold">Player o wins!</span>
       <div>
         <button class="btn btn-sm btn-primary"
         phx-click="new_game"

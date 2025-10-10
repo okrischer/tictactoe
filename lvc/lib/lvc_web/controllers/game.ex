@@ -28,7 +28,7 @@ defmodule LvcWeb.Game do
     <div class="flex justify-center">
       <div class="grid grid-cols-2 gap-4">
         <div>
-          <.show_selector />
+          <.show_selector mode={@state.mode} computer={@state.player} game_state={@state.game_state}/>
         </div>
         <div class="justify-self-center">
           <.show_game board={@state.board}/>

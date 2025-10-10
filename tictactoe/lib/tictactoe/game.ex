@@ -1,5 +1,7 @@
 defmodule Tictactoe.Game do
 
+  alias Tictactoe.Computer
+
   @magic_square  [4, 9, 2,
                   3, 5, 7,
                   8, 1, 6]
@@ -17,14 +19,24 @@ defmodule Tictactoe.Game do
 
   @spec new_game(String.t) :: t
   def new_game(mode) do
-    %{
-      mode: mode,
-      player: "o",
-      player_x: [],
-      player_o: [],
-      board: %{},
-      game_state: :running
+    game = %{
+        mode: mode,
+        player: "o",
+        player_x: [],
+        player_o: [],
+        board: %{},
+        game_state: :running
     }
+    case mode do
+      "training" -> game
+      "computer" ->
+        player = Enum.random(["x", "o"])
+        if player == "x" do
+          Computer.first_move(game)
+        else
+          game
+        end
+    end
   end
 
   @spec make_move(t, integer) :: t
@@ -58,7 +70,7 @@ defmodule Tictactoe.Game do
   when state != :running, do: game
 
   defp computer_move(game) do
-    Tictactoe.Computer.make_move(game)
+    Computer.make_move(game)
   end
 
   defp evaluate_move(game = %{player: "x"}, move) do
